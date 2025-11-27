@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ركيزة الرقمية — تطوير مواقع ومتاجر إلكترونية</title>
+  <meta name="description" content="ركيزة الرقمية ـ تصميم وتطوير مواقع ومتاجر إلكترونية سريعة، احترافية وبأسعار منافسة" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071124;
+      --card:#0b1220;
+      --muted:#9aa7bf;
+      --accent:#2dd4bf;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      --container-pad:20px; /* حشوة داخلية عامة متناسقة */
+      --max-width:1100px;
+      --safe-left: env(safe-area-inset-left);
+      --safe-right: env(safe-area-inset-right);
+      
+      /* New color for the feature cards (Lush Green/Emerald) */
+      --lush-green-dark: #07473a; /* خلفية البطاقة الداكنة */
+      --lush-green-accent: #10b981; /* لون الأيقونة والحد الساطع */
+    }
+
+    /* تحسين عرض الخط */
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      -webkit-text-size-adjust: 100%;
+      height:100%;
+      margin:0;
+      padding:0; /* حواف الشاشة تبدأ من الطرف */
+      background: linear-gradient(180deg,var(--bg) 0%, #07132a 50%, #061022 100%);
+      font-family:'Cairo','Tajawal', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+      color:#e6eef8;
+    }
+
+    /* حاوية مركزية مع حواف متناسقة مع الشاشة */
+    .container{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: calc(var(--container-pad) + var(--safe-left)) calc(var(--container-pad) + var(--safe-right));
+      min-height:100vh;
+      box-sizing:border-box;
+    }
+
+    /* تدرج ضبابي خفيف عند الحواف لمظهر أنيق */
+    .edge-fade{
+      position:fixed;left:0;right:0;top:0;height:120px;pointer-events:none;
+      background:linear-gradient(180deg, rgba(6,10,20,0.9), rgba(6,10,20,0));
+      z-index:0;
+    }
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 26px 0;position:relative;z-index:5}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-weight:800;overflow:hidden;flex-shrink:0}
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+    .brand h1{margin:0;font-size:1.0625rem}
+    .brand p{margin:0;font-size:0.82rem;color:var(--muted)}
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:10px 14px;border-radius:12px;color:var(--accent);cursor:pointer;font-weight:600;transition:all .18s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(45,212,191,0.06)}
+
+    /* hero + layout */
+    .hero-wrap{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;position:relative;z-index:2}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+    .card{background:linear-gradient(180deg,var(--card),rgba(6,10,20,0.7));padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(4,8,16,0.6);border:1px solid var(--glass-2);overflow-wrap:break-word}
+    .hero h2{font-family:'Tajawal','Cairo',sans-serif;font-weight:800;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1.08;margin:0 0 12px 0;letter-spacing:-0.6px}
+    .hero p{color:var(--muted);margin:0 0 18px 0;font-size:clamp(0.95rem,2.1vw,1.05rem);line-height:1.7;max-width:720px}
+    .cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(45,212,191,0.08);border:none}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--muted)}
+
+    .feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .feature{
+        display:flex;
+        gap:12px;
+        align-items:center;
+        padding:10px;
+        border-radius:10px;
+        /* UPDATED: Green background with a subtle darker gradient */
+        background: linear-gradient(180deg, var(--lush-green-dark) 0%, #06342c 100%);
+        border: 1px solid var(--lush-green-accent); /* Green border for pop */
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1); /* Subtle green glow */
+    }
+    .feature svg{
+        width:36px;
+        height:36px;
+        color: var(--lush-green-accent); /* Use the bright green accent for icons */
+    }
+    .feature .muted {
+        color: #a8e8cc; /* Lighter green/mint for muted text */
+    }
+
+    /* الخدمات */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 26px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(9,16,28,0.6),rgba(8,12,22,0.35));border:1px solid rgba(255,255,255,0.02);transition:transform .28s,box-shadow .28s}
+    .service:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(8,12,30,0.6)}
+    .service h3{margin:0 0 8px 0}
+    .service p{margin:0;color:var(--muted);font-size:0.95rem;max-width:520px}
+
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+    .list{display:flex;flex-direction:column;gap:8px}
+    .pill{display:inline-block;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:999px;color:var(--muted);font-weight:600}
+
+    footer{display:flex;justify-content:space-between;align-items:center;padding-top:18px;color:var(--muted);flex-wrap:wrap;gap:10px}
+
+    /* contact simplified (single CTA + WhatsApp) */
+    .contact-card { text-align:right; display:flex;flex-direction:column;gap:10px; align-items:start; }
+    .contact-cta { display:flex;gap:12px;align-items:center;flex-wrap:wrap }
+    .wa-btn { background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--accent);text-decoration:none;font-weight:700 }
+    .transfer-btn { background:linear-gradient(90deg,#6ee7b7,#60a5fa); color:#022; padding:12px 16px;border-radius:12px;font-weight:800;border:none; cursor:pointer }
+    .price-note { color:var(--muted); font-weight:600; font-size:0.95rem; margin-top:6px }
+
+    /* reveal & floaty */
+    .reveal{opacity:0;transform:translateY(18px) scale(.995);transition:opacity .6s cubic-bezier(.2,.9,.3,1),transform .6s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){ .reveal{transition:none} }
+
+    .floaty{position:absolute;border-radius:50%;opacity:0.06;filter:blur(18px);pointer-events:none}
+    .floaty.one{width:220px;height:220px;right:-40px;top:-40px;background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+    .floaty.two{width:160px;height:160px;left:-30px;bottom:-50px;background:linear-gradient(90deg,#7c3aed,#06b6d4);}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .grid-two{grid-template-columns:1fr}
+      .contact-card{order:1}
+    }
+    @media (max-width:560px){
+      .container{padding:18px}
+      .services{grid-template-columns:1fr}
+      :root{--container-pad:14px}
+      .hero h2{font-size:clamp(1.4rem,6.6vw,2.2rem)}
+      .hero p{font-size:0.98rem}
+      .logo{width:48px;height:48px}
+      
+      /* === تعديلات الهيدر (لحل مشكلة التداخل) === */
+      header {
+          flex-direction: column; 
+          align-items: flex-start; 
+          gap: 10px; 
+      }
+      nav {
+          width: 100%; 
+          justify-content: space-between; 
+          margin-top: 8px;
+      }
+      nav .btn {
+          flex: 1 1 auto; 
+          padding: 8px 10px; 
+          font-size: 0.85rem; 
+      }
+      /* ======================= */
+      
+      /* === تعديل قائمة المميزات للجوال (إبقاءها عمودين وتصغير حجمها) === */
+      .feature-list{
+          grid-template-columns:repeat(2,1fr); 
+          gap: 8px; 
+      }
+      .feature{
+          padding: 8px; 
+          gap: 8px; 
+          align-items: flex-start; 
+      }
+      .feature svg{
+          width: 24px; /* Smaller icon size for small screens */
+          height: 24px;
+          flex-shrink: 0;
+          color: var(--lush-green-accent); /* Use the new green accent for icons */
+      }
+      .feature div div:nth-child(2) {
+          font-size: 0.8rem !important; 
+      }
+      /* =================================================================== */
+    }
+    
+    /* === لتفادي تداخل الأزرار على الجوالات الضيقة جداً === */
+    @media (max-width:400px){
+      /* تكديس أزرار الـ Hero عمودياً */
+      .cta-row {
+        flex-direction: column; 
+        align-items: stretch; 
+      }
+      .cta-row .primary,
+      .cta-row .secondary {
+        width: 100%;
+        text-align: center;
+      }
+      /* تكديس أزرار بطاقة الاتصال عمودياً */
+      .contact-cta {
+         flex-direction: column;
+         align-items: stretch;
+      }
+      .contact-cta .wa-btn,
+      .contact-cta .transfer-btn {
+         width: 100%;
+         text-align: center;
+      }
+    }
+    /* ============================================================= */
+
+    /* device hints (keeps earlier behavior) */
+    body.is-desktop{ }
+    body.is-iphone{ }
+    body.is-android{ }
+
+    /* Arabic typographic niceties */
+    .card, .service, .hero, p, li {
+      direction: rtl;
+      text-align: right;
+      word-break: normal;
+      hyphens: auto;
+    }
+    .hero h2 { -webkit-font-variant-ligatures: contextual; font-variant-ligatures: contextual; }
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="edge-fade" aria-hidden></div>
+
+  <div class="container">
+    <div class="floaty one" aria-hidden></div>
+    <div class="floaty two" aria-hidden></div>
+
+    <header class="reveal">
+      <div class="brand">
+        <div class="logo"><img src="Rkijh.png" alt="ركيزة الرقمية"/></div>
+        <div>
+          <h1>ركيزة الرقمية</h1>
+          <p class="muted">تطوير مواقع ومتاجر إلكترونية</p>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn">خدمات</button>
+        <button class="btn">نماذج</button>
+        <button class="btn">اتصل</button>
+        <button class="btn">تسوّق</button>
+      </nav>
+    </header>
+
+    <main class="hero-wrap">
+      <section class="card reveal contact-card" id="contactSection" style="background:linear-gradient(180deg,#071226, #081226);">
+        <h3 style="margin:0 0 6px 0">انقل مشروعك من عام 2000 إلى العالم الرقمي</h3>
+        <p class="muted" style="margin:0 0 8px 0">نساعدك تحوّل نشاطك التقليدي لموقع ومتجر رقمي جاهز للبيع والتوسع.</p>
+
+        <div class="contact-cta">
+          <a id="waLink" class="wa-btn" href="#" target="_blank" rel="noopener">راسلنا الآن</a>
+
+          <button class="transfer-btn" id="transferBtn">انقل مشروعي للعالم الرقمي</button>
+        </div>
+
+        <div class="price-note">أسعار تبدأ من <strong style="color:#a8ffdf">350</strong> شاملة الدومين والاستضافة</div>
+      </section>
+
+      <section class="hero">
+        <div class="card main-card reveal">
+          <h2>نقدّم مواقع ومتاجر إلكترونية احترافية — جاهزة للاستخدام</h2>
+          <p class="muted">نسوي لك موقع يخدم شغلك ويجيب لك عملاء، مو مجرد شكل. تنفيذ سريع، أسعار مرنة، ودعم فني مستمر.</p>
+
+          <div class="cta-row" style="margin-bottom:10px">
+            <button class="primary" id="quoteBtn">اطلب عرض سعر</button>
+            <button class="secondary">شوف أمثلة</button>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <div style="font-weight:700">تنفيذ سريع</div>
+                <div class="muted" style="font-size:0.95rem">نماذج جاهزة يمكن تخصيصها بسرعة</div>
+              </div>
+            </div>
+
+            <div class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3" stroke-width="1.6"/></svg>
+              <div>
+                <div style="font-weight:700">أسعار مرنة</div>
+                <div class="muted" style="font-size:0.95rem">حزم تناسب المشاريع الصغيرة والمتوسطة</div>
+              </div>
+            </div>
+
+            <div class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20" stroke-width="1.6"/></svg>
+              <div>
+                <div style="font-weight:700">دعم فني</div>
+                <div class="muted" style="font-size:0.95rem">دعم مباشر ومرن بعد الإطلاق</div>
+              </div>
+            </div>
+
+            <div class="feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="14" rx="2" stroke-width="1.6"/></svg>
+              <div>
+                <div style="font-weight:700">تصميم حديث</div>
+                <div class="muted" style="font-size:0.95rem">واجهات مرتّبة وسهلة الاستخدام</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card aside-card reveal" style="--delay:.08s">
+          <h3 style="margin-top:0">خدمة سريعة تبدأ من</h3>
+          <div style="font-size:26px;font-weight:800;color:var(--accent);margin:6px 0">من 900 ريال</div>
+          <p class="muted">موقع بسيط — تصميم، إعداد واستضافة أولية</p>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:14px 0">
+          <div class="list">
+            <span class="pill">صفحات احترافية</span>
+            <span class="pill">بوابة دفع متكاملة</span>
+            <span class="pill">شحن ودعم فني</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <section class="services reveal">
+      <div class="service">
+        <h3>تصميم وتطوير مواقع إلكترونية</h3>
+        <p>مواقع متجاوبة وسريعة ترفع من تجربة المستخدم وتحوّل الزيارات لعملاء.</p>
+      </div>
+      <div class="service">
+        <h3>متاجر إلكترونية جاهزة</h3>
+        <p>بوابات دفع، إعداد شحن، ومنصة إدارة منتجات سهلة وسريعة.</p>
+      </div>
+      <div class="service">
+        <h3>صفحات هبوط عالية التحويل</h3>
+        <p>تصميم محسن لرفع معدلات التحويل لحملاتك الإعلانية.</p>
+      </div>
+    </section>
+
+    <section class="grid-two reveal">
+      <div class="card">
+        <h3>لماذا تختار ركيزة؟</h3>
+        <ul style="color:var(--muted);margin-top:8px;line-height:1.8;max-width:560px">
+          <li>تنفيذ سريع</li>
+          <li>أسعار مرنة</li>
+          <li>تواصل مباشر بدون تعقيد</li>
+          <li>دعم فني مستمر</li>
+          <li>تصميمات حديثة ومرتّبة</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>ما يميزنا</h3>
+        <p class="muted" style="max-width:560px">نشتغل بأسلوب “الركيزة”: ثبات + جودة + سرعة + احترافية. مشاريع جاهزة للاستخدام الفوري بدون تعقيد أو تأخير.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill">ثبات</span>
+          <span class="pill">جودة</span>
+          <span class="pill">سرعة</span>
+          <span class="pill">احترافية</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <div>
+        <strong>ركيزة الرقمية</strong>
+        <div style="color:var(--muted);font-size:13px">حلول ويب احترافية — تواصل: Salmaltmymy20@gmail.com • واتساب: +96653348308</div>
+      </div>
+      <div style="color:var(--muted);font-size:13px">حقوق النشر © <span id="year"></span> جميع الحقوق محفوظة</div>
+    </footer>
+  </div>
+
+  <script>
+    // inject year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      })
+    },{threshold:0.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    // device detection (adds classes to body)
+    (function markDevice(){
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        document.body.classList.add('is-iphone');
+      } else if (/Android/.test(ua)) {
+        document.body.classList.add('is-android');
+      } else {
+        document.body.classList.add('is-desktop');
+      }
+      if ('ontouchstart' in window) document.body.classList.add('has-touch');
+    })();
+
+    // WhatsApp link and interactions
+    const phoneNumber = '+96653348308';
+    const preMessage = encodeURIComponent('مرحباً، أريد أن أنقل مشروعي للعالم الرقمي. الرجاء تواصلوا معي.');
+    const waHref = `https://wa.me/${phoneNumber.replace(/[^\d]/g,'')}?text=${preMessage}`;
+    document.getElementById('waLink').href = waHref;
+
+    // quote button opens whatsapp quick
+    const quoteBtn = document.getElementById('quoteBtn');
+    if (quoteBtn) quoteBtn.addEventListener('click', ()=> window.open(waHref, '_blank'));
+
+    // transfer button (يمكن ربطها لاحقًا لنموذج تفصيلي أو صفحة مشاريع)
+    document.getElementById('transferBtn').addEventListener('click', ()=> {
+      // سلوك افتراضي: يفتح واتساب مع رسالة مبدئية
+      window.open(waHref, '_blank');
+    });
+
+    // scroll to contact if hash
+    if(location.hash === '#contact') {
+      document.getElementById('contactSection').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  </script>
+</body>
+</html>
